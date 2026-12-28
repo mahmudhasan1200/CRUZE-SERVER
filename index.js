@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import mongoose from "mongoose";
 import carRoutes from "./routes/carRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import bookingRoutes from "./routes/bookingRoutes.js";
 
 // Local DNS override for CGNAT / IP restriction
 if (process.env.NODE_ENV !== "production") {
@@ -21,6 +22,7 @@ app.use(exprees.json());
 app.use(cookieParser());
 app.use("/cars", carRoutes);
 app.use("/auth", authRoutes);
+app.use("/bookings", bookingRoutes);
 
 app.get("/", (req, res) => {
   res.send("Cruze server is running.");
